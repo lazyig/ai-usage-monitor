@@ -15,7 +15,7 @@
 # ---------------------------------------------------------------------------------------------
 # Anthropic — Claude Code (first-party). Claude 4.6+ uses standard rates across its context
 # window, except Haiku 5.5 (>100K prompt tokens). Source: https://platform.claude.com/docs/en/about-claude/pricing and
-# https://platform.claude.com/docs/en/release-notes/api (2026-10-01)
+# https://platform.claude.com/docs/en/release-notes/api (2026-10-01; rechecked 2026-12-13)
 - match: "claude-opus-5-5"        # launched 2026-09-22
   provider: anthropic
   input: 4.00
@@ -35,8 +35,17 @@
 - match: "claude-5.5*"
   provider: anthropic
   alias_of: "claude-opus-5-5"
+- match: "claude-sonnet-5-5"      # cache reads cut to 0.05x input on 2026-10-07 (API release notes)
+  provider: anthropic
+  effective_from: 2026-10-07
+  input: 2.00
+  cache_read: 0.10
+  cache_write_5m: 2.50
+  cache_write_1h: 4.00
+  output: 10.00
 - match: "claude-sonnet-5-5"      # launched 2026-09-28
   provider: anthropic
+  effective_to: 2026-10-07
   input: 2.00
   cache_read: 0.20
   cache_write_5m: 2.50
@@ -61,6 +70,35 @@
 - match: "claude-fable-5-2-*"     # dated snapshots / reasoning suffixes
   provider: anthropic
   alias_of: "claude-fable-5-2"
+# Mythos is priced like the Fable model of the same version (limited access). Verified
+# 2026-12-13 against https://platform.claude.com/docs/en/about-claude/pricing
+- match: "claude-mythos-5-2"      # launched 2026-11-09
+  provider: anthropic
+  input: 8.00
+  cache_read: 0.20
+  cache_write_5m: 10.00
+  cache_write_1h: 16.00
+  output: 40.00
+- match: "claude-mythos-5-2-*"    # dated snapshots / reasoning suffixes
+  provider: anthropic
+  alias_of: "claude-mythos-5-2"
+- match: "claude-mythos-5-1"      # launched 2026-09-01
+  provider: anthropic
+  input: 10.00
+  cache_read: 0.25
+  cache_write_5m: 12.50
+  cache_write_1h: 20.00
+  output: 50.00
+- match: "claude-mythos-5-1-*"
+  provider: anthropic
+  alias_of: "claude-mythos-5-1"
+- match: "claude-mythos-5"
+  provider: anthropic
+  input: 10.00
+  cache_read: 1.00
+  cache_write_5m: 12.50
+  cache_write_1h: 20.00
+  output: 50.00
 - match: "claude-fable-5-1"       # launched 2026-09-01
   provider: anthropic
   input: 10.00
@@ -137,7 +175,23 @@
   cache_write_5m: 6.25
   cache_write_1h: 10.00
   output: 25.00
-- match: "claude-opus-4-*"        # opus-4-8 (2026-05-28) and other 4.x: $5/$25
+- match: "claude-opus-4-1"        # Opus 4.1 and Opus 4 are $15/$75 (pricing page, 2026-12-13);
+  provider: anthropic             # listed before the 4.x glob, which would price them at $5/$25
+  input: 15.00
+  cache_read: 1.50
+  cache_write_5m: 18.75
+  cache_write_1h: 30.00
+  output: 75.00
+- match: "claude-opus-4-1-*"
+  provider: anthropic
+  alias_of: "claude-opus-4-1"
+- match: "claude-opus-4-0"
+  provider: anthropic
+  alias_of: "claude-opus-4-1"
+- match: "claude-opus-4-2025*"    # claude-opus-4-20250514
+  provider: anthropic
+  alias_of: "claude-opus-4-1"
+- match: "claude-opus-4-*"        # opus-4-8 (2026-05-28) and other 4.5+: $5/$25
   provider: anthropic
   input: 5.00
   cache_read: 0.50
@@ -150,6 +204,50 @@
 # them. >272K input tokens: 2x input (cached too) and 1.5x output for the full request, in every
 # period. Sources: https://developers.openai.com/api/docs/pricing , .../changelog ,
 # .../models/gpt-5.6-sol|terra|luna , .../models/gpt-6-astra|sol|luna , .../models/gpt-6.1-sol (2026-10-01). Pre-cut cache_read values are 0.1x input (inferred).
+# Codex logs one cache-write count, so `cache_write` is the 30-minute rate; 12-hour writes
+# (2.5x input, since 2026-10-20) are not distinguished.
+# GPT-6.1 Terra, 6.2 Astra/Sol and 6.3 Astra verified 2026-12-13 against the pricing page,
+# .../models/gpt-6.1-terra|gpt-6.2-astra|gpt-6.2-sol|gpt-6.3-astra and the changelog (launch dates).
+- match: "gpt-6.3-astra"          # launched 2026-12-11 (1M context)
+  provider: openai
+  input: 8.00
+  cache_read: 0.40
+  cache_write: 10.00
+  output: 40.00
+  long_context: { threshold: 272000, input: 16.00, cache_read: 0.80, cache_write: 20.00, output: 60.00 }
+- match: "gpt-6.3-astra*"         # dated snapshots / reasoning suffixes
+  provider: openai
+  alias_of: "gpt-6.3-astra"
+- match: "gpt-6.2-astra"          # launched 2026-11-17 (1M context)
+  provider: openai
+  input: 8.00
+  cache_read: 0.40
+  cache_write: 10.00
+  output: 40.00
+  long_context: { threshold: 272000, input: 16.00, cache_read: 0.80, cache_write: 20.00, output: 60.00 }
+- match: "gpt-6.2-astra*"
+  provider: openai
+  alias_of: "gpt-6.2-astra"
+- match: "gpt-6.2-sol"            # launched 2026-11-17 (1M context)
+  provider: openai
+  input: 2.00
+  cache_read: 0.10
+  cache_write: 2.50
+  output: 10.00
+  long_context: { threshold: 272000, input: 4.00, cache_read: 0.20, cache_write: 5.00, output: 15.00 }
+- match: "gpt-6.2-sol*"
+  provider: openai
+  alias_of: "gpt-6.2-sol"
+- match: "gpt-6.1-terra"          # launched 2026-10-26 (1M context)
+  provider: openai
+  input: 1.00
+  cache_read: 0.05
+  cache_write: 1.25
+  output: 5.00
+  long_context: { threshold: 272000, input: 2.00, cache_read: 0.10, cache_write: 2.50, output: 7.50 }
+- match: "gpt-6.1-terra*"
+  provider: openai
+  alias_of: "gpt-6.1-terra"
 - match: "gpt-6.1-sol"            # launched 2026-09-29 (1M context); first OpenAI model with billed cache writes
   provider: openai
   input: 2.00
@@ -182,22 +280,31 @@
   provider: openai
   input: 0.10
   cache_read: 0.01
+  cache_write: 0.125              # 30-minute write, listed on the pricing page (2026-12-13)
   output: 0.50
-  long_context: { threshold: 272000, input: 0.20, cache_read: 0.02, output: 0.75 }
+  long_context: { threshold: 272000, input: 0.20, cache_read: 0.02, cache_write: 0.25, output: 0.75 }
 - match: "gpt-6-luna*"            # dated snapshots / reasoning suffixes
   provider: openai
   alias_of: "gpt-6-luna"
 - match: "gpt-6"                  # bare alias routes to Astra
   provider: openai
   alias_of: "gpt-6-astra"
-- match: "gpt-5.6-sol"            # promotional cut 2026-08-21; "at least through 2026-11-21".
-  provider: openai                # No reversion is announced — recheck after 2026-11-21.
+- match: "gpt-5.6-sol"            # promotion over: the model page shows the launch price again
+  provider: openai                # (2026-12-13). The 2026-12-01 boundary comes from a press report of an
+  effective_from: 2026-12-01      # OpenAI customer email ("ends November 30"); OpenAI's pages only said
+  input: 5.00                     # "at least through 2026-11-21" and publish no end date.
+  cache_read: 0.50
+  output: 30.00
+  long_context: { threshold: 272000, input: 10.00, cache_read: 1.00, output: 45.00 }
+- match: "gpt-5.6-sol"            # promotional cut 2026-08-21
+  provider: openai
   effective_from: 2026-08-21
+  effective_to: 2026-12-01
   input: 4.00
   cache_read: 0.40
   output: 20.00
   long_context: { threshold: 272000, input: 8.00, cache_read: 0.80, output: 30.00 }
-  note: 프로모션 단가(최소 2026-11-21까지)
+  note: 프로모션 단가(2026-11-30까지)
 - match: "gpt-5.6-sol"            # launch price
   provider: openai
   effective_to: 2026-08-21
@@ -245,8 +352,27 @@
 # -low) are Antigravity-internal experiment arms / reasoning levels, priced as the base model
 # (estimated). Sources: https://ai.google.dev/gemini-api/docs/pricing ,
 # https://ai.google.dev/gemini-api/docs/changelog (2026-10-14)
-- match: "gemini-4-argon"         # GA 2026-10-13; price doubles on 2026-12-01. No long-context tier,
-  provider: google                # implicit caching only. Not on the free tier.
+# Gemini 4 Carbon verified 2026-12-13 against https://aistudio.google.com/docs/pricing and
+# https://aistudio.google.com/docs/changelog . Gemini 4 cache writes cost 1.25x input from
+# 2027-01-12; Antigravity logs record no cache writes, so that is not modelled.
+- match: "gemini-4-carbon"        # GA 2026-11-10 at an introductory $2/$10 through 2026-11-30.
+  provider: google                # No long-context tier, implicit caching only. Not on the free tier.
+  effective_from: 2026-12-01
+  input: 4.00
+  cache_read: 0.20
+  output: 20.00
+- match: "gemini-4-carbon"        # intro cache_read is 0.05x input like the standard rate (inferred)
+  provider: google
+  effective_to: 2026-12-01
+  input: 2.00
+  cache_read: 0.10
+  output: 10.00
+  note: 도입가(2026-11-30까지)
+- match: "gemini-4-carbon-*"
+  provider: google
+  alias_of: "gemini-4-carbon"
+- match: "gemini-4-argon"         # GA 2026-10-13; price doubles on 2026-12-01. Deprecated: from
+  provider: google                # 2026-12-15 requests route to gemini-4-carbon at the same rates.
   effective_from: 2026-12-01
   input: 4.00
   cache_read: 0.20

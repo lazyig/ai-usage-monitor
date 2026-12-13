@@ -14,7 +14,7 @@ func TestRealTableCoversObservedModels(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, m := range []string{"claude-opus-5", "claude-sonnet-5", "claude-fable-5", "claude-fable-5-1", "claude-fable-5-2", "claude-fable-5-2-20261109", "claude-opus-5-5", "claude-opus-5-5-20260922", "claude-opus-5.5", "claude-5-5", "claude-5.5", "claude-sonnet-5-5", "claude-sonnet-5-5-20260928", "claude-sonnet-5.5", "claude-haiku-4-5", "claude-haiku-4-5-20251001", "gpt-6", "gpt-6-astra", "gpt-6-sol", "gpt-6-sol-2026-09-22", "gpt-6-luna", "gpt-6-luna-2026-09-22", "gpt-6.1-sol", "gpt-6.1-sol-2026-09-29", "gpt-5.6-terra", "gpt-5.6-sol", "gpt-5.6-luna", "codex-auto-review", "gemini-4-argon", "gemini-4-argon-low", "gemini-3.8-flash", "gemini-3.8-flash-control", "gemini-3.7-flash", "gemini-3.7-flash-control", "gemini-default", "gemini-3-flash-a", "gemini-3-flash-c", "gemini-3.6-flash", "gemini-3.6-flash-exp-a", "gemini-3.1-pro-low", "claude-sonnet-4-6", "claude-opus-4-6-thinking", "antigravity-internal"} {
+	for _, m := range []string{"claude-opus-5", "claude-sonnet-5", "claude-fable-5", "claude-fable-5-1", "claude-fable-5-2", "claude-fable-5-2-20261109", "claude-opus-5-5", "claude-opus-5-5-20260922", "claude-opus-5.5", "claude-5-5", "claude-5.5", "claude-sonnet-5-5", "claude-sonnet-5-5-20260928", "claude-sonnet-5.5", "claude-mythos-5", "claude-mythos-5-1", "claude-mythos-5-2", "claude-mythos-5-2-20261109", "claude-opus-4-1", "claude-opus-4-1-20250805", "claude-opus-4-20250514", "claude-haiku-4-5", "claude-haiku-4-5-20251001", "gpt-6", "gpt-6-astra", "gpt-6-sol", "gpt-6-sol-2026-09-22", "gpt-6-luna", "gpt-6-luna-2026-09-22", "gpt-6.1-sol", "gpt-6.1-sol-2026-09-29", "gpt-6.1-terra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.3-astra", "gpt-5.6-terra", "gpt-5.6-sol", "gpt-5.6-luna", "codex-auto-review", "gemini-4-carbon", "gemini-4-carbon-low", "gemini-4-argon", "gemini-4-argon-low", "gemini-3.8-flash", "gemini-3.8-flash-control", "gemini-3.7-flash", "gemini-3.7-flash-control", "gemini-default", "gemini-3-flash-a", "gemini-3-flash-c", "gemini-3.6-flash", "gemini-3.6-flash-exp-a", "gemini-3.1-pro-low", "claude-sonnet-4-6", "claude-opus-4-6-thinking", "antigravity-internal"} {
 		c := tb.Cost(event.UsageEvent{Model: m, Timestamp: time.Now(), Input: 1e6, Output: 1e6, CacheRead: 1e6})
 		if !c.Known {
 			t.Errorf("%s: no price", m)
@@ -37,7 +37,14 @@ func TestRealTableCoversObservedModels(t *testing.T) {
 		{"gemini-4-neon", "2026-11-18", 3.00}, {"gemini-4-neon-low", "2026-12-01", 3.00},
 		{"gemini-4-hydrogen", "2026-11-12", 1.50}, {"gemini-4-hydrogen-trial", "2026-12-01", 1.50},
 		{"gemini-3.7-flash-control", "2026-09-01", 0.75}, {"gemini-default", "2027-02-01", 1.50},
-		{"gpt-5.6-sol", "2026-08-01", 5.00}, {"gpt-5.6-sol", "2026-08-21", 4.00}, {"codex-auto-review", "2026-08-01", 5.00},
+		{"gpt-5.6-sol", "2026-08-01", 5.00}, {"gpt-5.6-sol", "2026-08-21", 4.00}, {"gpt-5.6-sol", "2026-11-30", 4.00},
+		{"gpt-5.6-sol", "2026-12-01", 5.00}, {"codex-auto-review", "2026-08-01", 5.00}, {"codex-auto-review", "2026-12-01", 5.00},
+		{"gemini-4-carbon", "2026-11-10", 2.00}, {"gemini-4-carbon", "2026-11-30", 2.00}, {"gemini-4-carbon", "2026-12-01", 4.00},
+		{"gemini-4-carbon-low", "2026-12-01", 4.00},
+		{"gpt-6.1-terra", "2026-10-27", 1.00}, {"gpt-6.2-astra", "2026-11-18", 8.00}, {"gpt-6.2-sol", "2026-11-18", 2.00},
+		{"gpt-6.3-astra", "2026-12-12", 8.00},
+		{"claude-mythos-5-2", "2026-11-10", 8.00}, {"claude-mythos-5-1", "2026-09-02", 10.00}, {"claude-mythos-5", "2026-07-01", 10.00},
+		{"claude-opus-4-1", "2026-12-01", 15.00}, {"claude-opus-4-20250514", "2026-12-01", 15.00}, {"claude-opus-4-8", "2026-12-01", 5.00},
 		{"gpt-5.6-terra", "2026-07-15", 2.50}, {"gpt-5.6-terra", "2026-07-30", 2.00},
 		{"gpt-5.6-luna", "2026-07-15", 1.00}, {"gpt-5.6-luna", "2026-08-01", 0.20},
 		{"gpt-6-astra", "2026-09-09", 10.00}, {"gpt-6-astra-2026-09-03", "2026-09-09", 10.00},
@@ -72,6 +79,10 @@ func TestRealTableCoversObservedModels(t *testing.T) {
 		{"gpt-6-sol", 2.00, 10.00, 0.20, 4.00, 15.00, 0.40},
 		{"gpt-6-luna", 0.10, 0.50, 0.01, 0.20, 0.75, 0.02},
 		{"gpt-6.1-sol", 2.00, 10.00, 0.10, 4.00, 15.00, 0.20},
+		{"gpt-6.1-terra", 1.00, 5.00, 0.05, 2.00, 7.50, 0.10},
+		{"gpt-6.2-astra", 8.00, 40.00, 0.40, 16.00, 60.00, 0.80},
+		{"gpt-6.2-sol", 2.00, 10.00, 0.10, 4.00, 15.00, 0.20},
+		{"gpt-6.3-astra", 8.00, 40.00, 0.40, 16.00, 60.00, 0.80},
 	} {
 		// Prompt = 200k (under 272k)
 		cStd := tb.Cost(event.UsageEvent{Model: tc.model, Timestamp: time.Now(), Input: 100_000, Output: 100_000, CacheRead: 100_000})
@@ -91,6 +102,30 @@ func TestRealTableCoversObservedModels(t *testing.T) {
 	// gpt-6.1-sol bills cache writes ($2.50/1M) separately from input
 	if c := tb.Cost(event.UsageEvent{Model: "gpt-6.1-sol", Timestamp: time.Now(), CacheWrite: 100_000}); c.USD < 0.25-1e-6 || c.USD > 0.25+1e-6 {
 		t.Errorf("gpt-6.1-sol cache write cost = %v, want 0.25", c.USD)
+	}
+	for _, tc := range []struct {
+		model string
+		want  float64 // 100K cache-write tokens at the 30-minute rate
+	}{
+		{"gpt-6.3-astra", 1.00}, {"gpt-6.2-astra", 1.00}, {"gpt-6.2-sol", 0.25}, {"gpt-6.1-terra", 0.125}, {"gpt-6-luna", 0.0125},
+	} {
+		if c := tb.Cost(event.UsageEvent{Model: tc.model, Timestamp: time.Now(), CacheWrite: 100_000}); math.Abs(c.USD-tc.want) > 1e-9 {
+			t.Errorf("%s cache write cost = %v, want %v", tc.model, c.USD, tc.want)
+		}
+	}
+
+	// Sonnet 5.5 cache reads dropped from $0.20 to $0.10 on 2026-10-07.
+	for _, tc := range []struct {
+		model, at string
+		want      float64
+	}{
+		{"claude-sonnet-5-5", "2026-10-06", 0.20}, {"claude-sonnet-5-5", "2026-10-07", 0.10},
+		{"claude-sonnet-5-5-20260928", "2026-10-06", 0.20}, {"claude-sonnet-5.5", "2026-10-07", 0.10},
+	} {
+		r, ok := tb.Lookup(tc.model, day(tc.at))
+		if !ok || r.CacheRead == nil || *r.CacheRead != tc.want {
+			t.Errorf("%s @ %s cache_read = %v ok=%v, want %v", tc.model, tc.at, r.CacheRead, ok, tc.want)
+		}
 	}
 }
 
