@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-12-22
+
 ### 추가
 
 - 새 모델 단가를 추가했습니다(입력 · 출력 / 1M 토큰).
@@ -205,7 +207,8 @@
 
 첫 공개 릴리스입니다. Claude Code · Codex CLI · Antigravity CLI 사용량을 모으는 에이전트, SQLite · JSON API 서버, 내장 웹 대시보드를 포함합니다.
 
-[Unreleased]: https://github.com/Lazyig/ai-usage-monitor/compare/v0.3.5...HEAD
+[Unreleased]: https://github.com/Lazyig/ai-usage-monitor/compare/v0.3.6...HEAD
+[0.3.6]: https://github.com/Lazyig/ai-usage-monitor/compare/v0.3.5...v0.3.6
 [0.3.5]: https://github.com/Lazyig/ai-usage-monitor/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/Lazyig/ai-usage-monitor/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/Lazyig/ai-usage-monitor/compare/v0.3.2...v0.3.3
