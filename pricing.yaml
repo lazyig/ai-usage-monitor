@@ -16,6 +16,34 @@
 # Anthropic — Claude Code (first-party). Claude 4.6+ uses standard rates across its context
 # window, except Haiku 5.5 (>100K prompt tokens). Source: https://platform.claude.com/docs/en/about-claude/pricing and
 # https://platform.claude.com/docs/en/release-notes/api (2026-10-01; rechecked 2026-12-13)
+# Opus 5.6 and Sonnet 5.6 verified 2026-12-22 against the pricing page and API release notes.
+# Fast mode (Opus 5.6: $8/$40) is not distinguished in collected usage.
+- match: "claude-opus-5-6"        # launched 2026-12-21
+  provider: anthropic
+  input: 4.00
+  cache_read: 0.20
+  cache_write_5m: 5.00
+  cache_write_1h: 8.00
+  output: 20.00
+- match: "claude-opus-5-6*"       # dated snapshots / reasoning suffixes
+  provider: anthropic
+  alias_of: "claude-opus-5-6"
+- match: "claude-opus-5.6*"
+  provider: anthropic
+  alias_of: "claude-opus-5-6"
+- match: "claude-sonnet-5-6"      # launched 2026-12-21
+  provider: anthropic
+  input: 2.00
+  cache_read: 0.10
+  cache_write_5m: 2.50
+  cache_write_1h: 4.00
+  output: 10.00
+- match: "claude-sonnet-5-6*"     # dated snapshots / reasoning suffixes
+  provider: anthropic
+  alias_of: "claude-sonnet-5-6"
+- match: "claude-sonnet-5.6*"
+  provider: anthropic
+  alias_of: "claude-sonnet-5-6"
 - match: "claude-opus-5-5"        # launched 2026-09-22
   provider: anthropic
   input: 4.00
@@ -218,6 +246,16 @@
 - match: "gpt-6.3-astra*"         # dated snapshots / reasoning suffixes
   provider: openai
   alias_of: "gpt-6.3-astra"
+- match: "gpt-6.2-cyber"          # changelog 2026-12-21; approved organizations only. Verified 2026-12-22
+  provider: openai                # against https://developers.openai.com/api/docs/models/gpt-6.2-cyber
+  input: 40.00
+  cache_read: 2.00
+  cache_write: 50.00
+  output: 200.00
+  long_context: { threshold: 272000, input: 80.00, cache_read: 4.00, cache_write: 100.00, output: 300.00 }
+- match: "gpt-6.2-cyber*"
+  provider: openai
+  alias_of: "gpt-6.2-cyber"
 - match: "gpt-6.2-astra"          # launched 2026-11-17 (1M context)
   provider: openai
   input: 8.00
@@ -387,6 +425,16 @@
 - match: "gemini-4-argon-*"
   provider: google
   alias_of: "gemini-4-argon"
+# Gemini Helium (no version number) succeeds gemini-4-hydrogen at the same rates. Verified
+# 2026-12-22 against https://aistudio.google.com/docs/pricing and .../docs/changelog
+- match: "gemini-helium"          # GA 2026-12-18. Also on the free tier (priced here at paid rates).
+  provider: google
+  input: 1.50
+  cache_read: 0.075
+  output: 7.50
+- match: "gemini-helium-*"
+  provider: google
+  alias_of: "gemini-helium"
 # Gemini 4 Neon and Hydrogen: standard paid-tier prices verified 2026-11-21 against
 # https://aistudio.google.com/docs/pricing (ai.google.dev redirects there). No long-context
 # tier, implicit caching only. Batch/Flex (half) and Priority (1.8x) are not distinguished.

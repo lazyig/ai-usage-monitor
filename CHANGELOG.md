@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### 추가
+
+- 새 모델 단가를 추가했습니다(입력 · 출력 / 1M 토큰).
+  - Anthropic: Claude Opus 5.6($4 · $20), Claude Sonnet 5.6($2 · $10).
+  - OpenAI: GPT-6.2 Cyber($40 · $200). 272K 초과 요청 단가와 30분 캐시 쓰기 단가도 함께 넣었습니다.
+  - Google: Gemini Helium($1.50 · $7.50).
+
 ## [0.3.5] - 2026-12-15
 
 ### 추가
