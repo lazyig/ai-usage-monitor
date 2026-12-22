@@ -1,8 +1,12 @@
 name: CI
 
+# PR 브랜치는 pull_request 로만 검사한다. push 까지 받으면 같은 커밋을 두 번 돌린다.
+# 태그는 main 에서 이미 검사한 커밋에 붙이고, release.yml 이 게시 전에 vet/test 를 다시 돈다.
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

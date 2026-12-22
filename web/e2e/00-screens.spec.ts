@@ -14,9 +14,9 @@ for (const [name, path] of [
     await page.waitForLoadState('networkidle')
     await expect(page.locator('h1').first()).toBeVisible()
     await expect(page.getByText('데이터를 불러오지 못했습니다:', { exact: false })).toHaveCount(0)
-    // Recharts uses JS animation; wait for its default duration to finish.
-    await page.waitForTimeout(1800)
     if (process.env.REVIEW_SCREENSHOTS === '1') {
+      // Recharts uses JS animation; wait for its default duration to finish.
+      await page.waitForTimeout(1800)
       // The server build line changes with every commit; it is masked so a
       // baseline survives builds of other revisions.
       await expect(page).toHaveScreenshot(`${name}.png`, { mask: [page.getByTestId('server-build')] })

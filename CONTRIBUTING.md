@@ -70,4 +70,4 @@ REVIEW_SCREENSHOTS=1 npm run test:e2e
 
 ## CI
 
-GitHub CI는 Go 경쟁 상태 검사, 웹 단위 테스트/빌드, 샘플 DB를 쓰는 브라우저 테스트, Windows PowerShell 설치 검증을 수행합니다. GitLab Go 테스트 이미지에는 설치 검증용 `curl`을 설치합니다. 브라우저 실패 자료는 GitHub Actions 아티팩트로 보존합니다.
+GitHub CI는 PR과 `main` push에서 돌고, PR 없는 브랜치는 Actions 화면에서 수동으로 실행합니다. Go 경쟁 상태 검사, 웹 단위 테스트/빌드, 샘플 DB를 쓰는 브라우저 테스트, Windows PowerShell 설치 검증을 수행합니다. GitLab Go 테스트 이미지에는 설치 검증용 `curl`을 설치합니다. 브라우저 실패 자료는 GitHub Actions 아티팩트로 보존합니다.
