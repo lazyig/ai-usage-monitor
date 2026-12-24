@@ -1,6 +1,6 @@
 # 개발과 검증
 
-Go 버전은 `go.mod`, 웹 의존성은 `web/package-lock.json`을 기준으로 맞춥니다. CI의 Node 버전은 22입니다. Go 테스트 중 Unix 설치 검증은 `sh`와 `curl`을 사용합니다.
+Go 버전은 `go.mod`, 웹 의존성은 `web/package-lock.json`을 기준으로 맞춥니다. CI의 Node 버전은 26입니다. Go 테스트 중 Unix 설치 검증은 `sh`와 `curl`을 사용합니다.
 
 ## 코드 경계
 
