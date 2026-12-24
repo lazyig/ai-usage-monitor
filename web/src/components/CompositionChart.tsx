@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import type { TooltipProps } from 'recharts'
+import type { TooltipContentProps } from 'recharts'
 import type { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent'
 import { formatPercent } from '../lib/format'
 import { TooltipDivider, TooltipRow, TooltipShell } from './ChartTooltip'
@@ -141,7 +141,7 @@ function CompositionTooltip({
   label,
   segments,
   formatValue,
-}: TooltipProps<ValueType, NameType> & { segments: CompositionSegment[]; formatValue: (v: number) => string }) {
+}: Partial<TooltipContentProps<ValueType, NameType>> & { segments: CompositionSegment[]; formatValue: (v: number) => string }) {
   if (!active || !payload || payload.length === 0) return null
   const d = payload[0].payload as Datum
   const present = segments.filter((seg) => Number(d[seg.key]) > 0)
