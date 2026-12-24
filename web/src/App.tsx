@@ -18,7 +18,8 @@ import { FiltersProvider } from './state/FiltersContext'
 function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      {/* v6 과 같은 동기 갱신: startTransition 을 쓰면 주소가 먼저 바뀌고 화면이 늦게 따라온다 */}
+      <BrowserRouter useTransitions={false}>
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route

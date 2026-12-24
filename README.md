@@ -74,7 +74,7 @@ Codex의 Fast 모드는 모델명과 별도의 서비스 등급으로 집계합�
 
 ## 빠른 시작
 
-필요한 것: POSIX 셸(Linux / macOS, Windows 는 WSL), Go 1.27.1+, Node.js 22+ 와 npm
+필요한 것: POSIX 셸(Linux / macOS, Windows 는 WSL), Go 1.27.5+, Node.js 26+ 와 npm
 
 ### 1. 서버 빌드와 실행
 

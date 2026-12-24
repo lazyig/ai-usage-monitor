@@ -50,7 +50,7 @@ variables:
 # AUM_TEST_POSTGRES_URL) lives in GitHub Actions (job go-postgres).
 test:
   stage: test
-  image: golang:1.27-alpine
+  image: golang:1.27.5-alpine3.25@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
   before_script:
     - apk add --no-cache curl
   needs: []
@@ -70,7 +70,7 @@ test:
 
 build:agents:
   stage: build
-  image: golang:1.27-alpine
+  image: golang:1.27.5-alpine3.25@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
   needs: []
   rules:
     - <<: *if-default-deploy
@@ -99,7 +99,7 @@ build:agents:
 
 build:web:
   stage: build
-  image: node:22-alpine
+  image: node:26.15.1-alpine3.25@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
   needs: []
   rules:
     - <<: *if-default-deploy
@@ -128,7 +128,7 @@ build:web:
 release:
   stage: release
   image:
-    name: ghcr.io/ko-build/ko:latest
+    name: ghcr.io/ko-build/ko:v0.19.2@sha256:559af34476e41aed95c567f08a85f1748882077bf1842c6ffa4c9a536be5d529
     entrypoint: [""]
   rules:
     - <<: *if-default-deploy
@@ -169,7 +169,7 @@ release:
 # so this never removes the build that was just published. Tag releases (v*) and "latest" are kept.
 prune:packages:
   stage: cleanup
-  image: alpine:3.20
+  image: alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
   needs:
     - job: build:agents
   rules:

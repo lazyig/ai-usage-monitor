@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
-import type { TooltipProps } from 'recharts'
+import type { TooltipContentProps } from 'recharts'
 import type { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent'
 import { labelForKey } from '../lib/colors'
 
-interface ChartTooltipProps extends TooltipProps<ValueType, NameType> {
+interface ChartTooltipProps extends Partial<TooltipContentProps<ValueType, NameType>> {
   formatValue: (v: number) => string
   /** Resolves a series key to its display name. Defaults to the source label
    * map; per-device series pass a resolver so UUID keys read as device names. */

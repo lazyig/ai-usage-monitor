@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import type { TooltipProps } from 'recharts'
+import type { TooltipContentProps } from 'recharts'
 import type { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent'
 import { getBreakdown, getThroughput, getTimeseries } from '../api/client'
 import type { BreakdownRow, Source } from '../api/types'
@@ -336,7 +336,7 @@ function ModelTokenBarChart({ rows, grandTotal }: { rows: BreakdownRow[]; grandT
 }
 
 /** Custom tooltip for the token chart: exact per-class counts + total/share + a reasoning subset line. */
-function TokenBarTooltip({ active, payload, label }: TooltipProps<ValueType, NameType>) {
+function TokenBarTooltip({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) {
   if (!active || !payload || payload.length === 0) return null
   const d = payload[0].payload as TokenDatum
   return (
