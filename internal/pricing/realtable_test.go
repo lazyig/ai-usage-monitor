@@ -166,6 +166,36 @@ func TestRealTableLateDecember2026Models(t *testing.T) {
 	}
 }
 
+// Specialized GPT-6 models, GPT-6 cache writes, and the Gemini Helium ID that
+// Antigravity writes to its logs.
+func TestRealTableDecember31Gaps(t *testing.T) {
+	tb, err := pricing.Load("../../pricing.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	at := time.Date(2026, 12, 31, 0, 0, 0, 0, time.UTC)
+	for _, tc := range []struct {
+		model                      string
+		input, output, read, write float64 // USD per 1M; zero write = not listed
+	}{
+		{"gpt-6-astra", 10.00, 50.00, 1.00, 12.50},
+		{"gpt-6-sol", 2.00, 10.00, 0.20, 2.50},
+		{"gpt-6-cyber", 20.00, 100.00, 2.00, 25.00},
+		{"gpt-6-rosalind", 10.00, 50.00, 1.00, 12.50},
+		{"gemini-4-helium", 1.50, 7.50, 0.075, 0},
+		{"gemini-4-helium-low", 1.50, 7.50, 0.075, 0},
+	} {
+		r, ok := tb.Lookup(tc.model, at)
+		if !ok || r.Input == nil || *r.Input != tc.input || r.Output == nil || *r.Output != tc.output || r.CacheRead == nil || *r.CacheRead != tc.read {
+			t.Errorf("%s = %+v ok=%v, want %+v", tc.model, r, ok, tc)
+			continue
+		}
+		if tc.write != 0 && (r.CacheWrite == nil || *r.CacheWrite != tc.write) {
+			t.Errorf("%s cache_write = %v, want %v", tc.model, r.CacheWrite, tc.write)
+		}
+	}
+}
+
 // Haiku 5.5 charges the higher tier for the whole request only when the
 // prompt, including every cache class, exceeds 100K. Output does not count.
 func TestRealTableHaiku55Pricing(t *testing.T) {

@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+### 추가
+
+- GPT-6 Cyber($20 · $100)와 GPT-6 Rosalind($10 · $50) 단가를 추가했습니다(입력 · 출력 / 1M 토큰).
+
+### 수정
+
+- Antigravity 가 `gemini-4-helium` 으로 기록하는 Gemini Helium 사용량에 단가가 붙지 않던 것을 고쳤습니다.
+- GPT-6 Astra($12.50)와 GPT-6 Sol($2.50)의 30분 캐시 쓰기 단가를 넣었습니다. 지금까지는 입력 단가로 계산했습니다.
+
 ### 변경
 
 - Go 1.27.5, Node.js 26 으로 올리고 Go·웹 의존성을 갱신했습니다(React 19, React Router 7, Vite 8). 알려진 취약점을 해소합니다.

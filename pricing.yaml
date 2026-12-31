@@ -300,8 +300,9 @@
   provider: openai
   input: 10.00
   cache_read: 1.00
+  cache_write: 12.50              # 30-minute write, listed on the pricing page (2026-12-31)
   output: 50.00
-  long_context: { threshold: 272000, input: 20.00, cache_read: 2.00, output: 75.00 }
+  long_context: { threshold: 272000, input: 20.00, cache_read: 2.00, cache_write: 25.00, output: 75.00 }
 - match: "gpt-6-astra*"           # dated snapshots / reasoning suffixes
   provider: openai
   alias_of: "gpt-6-astra"
@@ -309,8 +310,9 @@
   provider: openai
   input: 2.00
   cache_read: 0.20
+  cache_write: 2.50               # 30-minute write, listed on the pricing page (2026-12-31)
   output: 10.00
-  long_context: { threshold: 272000, input: 4.00, cache_read: 0.40, output: 15.00 }
+  long_context: { threshold: 272000, input: 4.00, cache_read: 0.40, cache_write: 5.00, output: 15.00 }
 - match: "gpt-6-sol*"             # dated snapshots / reasoning suffixes
   provider: openai
   alias_of: "gpt-6-sol"
@@ -324,6 +326,26 @@
 - match: "gpt-6-luna*"            # dated snapshots / reasoning suffixes
   provider: openai
   alias_of: "gpt-6-luna"
+- match: "gpt-6-cyber"            # specialized models, verified 2026-12-31 against the pricing page
+  provider: openai
+  input: 20.00
+  cache_read: 2.00
+  cache_write: 25.00
+  output: 100.00
+  long_context: { threshold: 272000, input: 40.00, cache_read: 4.00, cache_write: 50.00, output: 150.00 }
+- match: "gpt-6-cyber*"
+  provider: openai
+  alias_of: "gpt-6-cyber"
+- match: "gpt-6-rosalind"
+  provider: openai
+  input: 10.00
+  cache_read: 1.00
+  cache_write: 12.50
+  output: 50.00
+  long_context: { threshold: 272000, input: 20.00, cache_read: 2.00, cache_write: 25.00, output: 75.00 }
+- match: "gpt-6-rosalind*"
+  provider: openai
+  alias_of: "gpt-6-rosalind"
 - match: "gpt-6"                  # bare alias routes to Astra
   provider: openai
   alias_of: "gpt-6-astra"
@@ -433,6 +455,9 @@
   cache_read: 0.075
   output: 7.50
 - match: "gemini-helium-*"
+  provider: google
+  alias_of: "gemini-helium"
+- match: "gemini-4-helium*"       # Antigravity logs this ID; Google lists the model as gemini-helium
   provider: google
   alias_of: "gemini-helium"
 # Gemini 4 Neon and Hydrogen: standard paid-tier prices verified 2026-11-21 against
