@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.3.7] - 2026-12-31
+
 ### 추가
 
 - GPT-6 Cyber($20 · $100)와 GPT-6 Rosalind($10 · $50) 단가를 추가했습니다(입력 · 출력 / 1M 토큰).
@@ -220,7 +222,8 @@
 
 첫 공개 릴리스입니다. Claude Code · Codex CLI · Antigravity CLI 사용량을 모으는 에이전트, SQLite · JSON API 서버, 내장 웹 대시보드를 포함합니다.
 
-[Unreleased]: https://github.com/Lazyig/ai-usage-monitor/compare/v0.3.6...HEAD
+[Unreleased]: https://github.com/Lazyig/ai-usage-monitor/compare/v0.3.7...HEAD
+[0.3.7]: https://github.com/Lazyig/ai-usage-monitor/compare/v0.3.6...v0.3.7
 [0.3.6]: https://github.com/Lazyig/ai-usage-monitor/compare/v0.3.5...v0.3.6
 [0.3.5]: https://github.com/Lazyig/ai-usage-monitor/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/Lazyig/ai-usage-monitor/compare/v0.3.3...v0.3.4
